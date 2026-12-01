@@ -1,0 +1,264 @@
+{
+  "allocations": [
+    {
+      "id": "AL-01",
+      "zoneId": "Z22",
+      "resource": "boats",
+      "units": 3,
+      "route": {
+        "nodeIds": [
+          "346.41:-1732.05",
+          "346.41:-1039.23",
+          "-346.41:-1039.23",
+          "-346.41:-346.41"
+        ],
+        "edgeIds": [
+          "R-035",
+          "R-025",
+          "R-026"
+        ],
+        "distanceM": 2078.460969082653,
+        "travelSec": 419.8911048651824
+      },
+      "etaMin": 47.1,
+      "reason": "Z22 risk 82.6 (Damage severity); hazard footprint indicates water access; route via 4 road nodes.",
+      "rank": 1
+    },
+    {
+      "id": "AL-02",
+      "zoneId": "Z12",
+      "resource": "boats",
+      "units": 2,
+      "route": {
+        "nodeIds": [
+          "346.41:-1732.05",
+          "-346.41:-1732.05",
+          "-346.41:-1039.23"
+        ],
+        "edgeIds": [
+          "R-023",
+          "R-024"
+        ],
+        "distanceM": 1385.6406460551018,
+        "travelSec": 279.92740324345493
+      },
+      "etaMin": 34.6,
+      "reason": "Z12 risk 68.1 (Damage severity); hazard footprint indicates water access; route via 3 road nodes.",
+      "rank": 2
+    },
+    {
+      "id": "AL-03",
+      "zoneId": "Z23",
+      "resource": "rescueTeams",
+      "units": 2,
+      "route": {
+        "nodeIds": [
+          "346.41:-1732.05",
+          "346.41:-1039.23",
+          "-346.41:-1039.23",
+          "-346.41:-346.41",
+          "-346.41:346.41",
+          "-346.41:1039.23",
+          "346.41:1039.23",
+          "1039.23:1039.23",
+          "1732.05:1039.23",
+          "1732.05:346.41",
+          "1732.05:-346.41",
+          "1039.23:-346.41"
+        ],
+        "edgeIds": [
+          "R-035",
+          "R-025",
+          "R-026",
+          "R-028",
+          "R-030",
+          "R-031",
+          "R-042",
+          "R-053",
+          "R-059",
+          "R-058",
+          "R-049"
+        ],
+        "distanceM": 7621.023553303059,
+        "travelSec": 1539.600717839002
+      },
+      "etaMin": 133.5,
+      "reason": "Z23 risk 60.4 (Damage severity); hazard footprint indicates water access; route via 12 road nodes.",
+      "rank": 3
+    },
+    {
+      "id": "AL-04",
+      "zoneId": "Z21",
+      "resource": "rescueTeams",
+      "units": 2,
+      "route": {
+        "nodeIds": [
+          "346.41:-1732.05",
+          "-346.41:-1732.05",
+          "-1039.23:-1732.05",
+          "-1039.23:-1039.23",
+          "-1039.23:-346.41"
+        ],
+        "edgeIds": [
+          "R-023",
+          "R-012",
+          "R-013",
+          "R-015"
+        ],
+        "distanceM": 2771.281292110204,
+        "travelSec": 482.8747705949597
+      },
+      "etaMin": 55.3,
+      "reason": "Z21 risk 57.8 (Damage severity); structural damage requires search and rescue; route via 5 road nodes.",
+      "rank": 4
+    },
+    {
+      "id": "AL-05",
+      "zoneId": "Z13",
+      "resource": "rescueTeams",
+      "units": 2,
+      "route": {
+        "nodeIds": [
+          "346.41:-1732.05",
+          "1039.23:-1732.05",
+          "1039.23:-1039.23"
+        ],
+        "edgeIds": [
+          "R-034",
+          "R-046"
+        ],
+        "distanceM": 1385.6406460551016,
+        "travelSec": 279.9274032434549
+      },
+      "etaMin": 32,
+      "reason": "Z13 risk 53.6 (Damage severity); hazard footprint indicates water access; route via 3 road nodes.",
+      "rank": 5
+    },
+    {
+      "id": "AL-06",
+      "zoneId": "Z33",
+      "resource": "ambulances",
+      "units": 2,
+      "route": {
+        "nodeIds": [
+          "346.41:-1732.05",
+          "346.41:-1039.23",
+          "-346.41:-1039.23",
+          "-346.41:-346.41",
+          "-346.41:346.41",
+          "-346.41:1039.23",
+          "346.41:1039.23",
+          "1039.23:1039.23"
+        ],
+        "edgeIds": [
+          "R-035",
+          "R-025",
+          "R-026",
+          "R-028",
+          "R-030",
+          "R-031",
+          "R-042"
+        ],
+        "distanceM": 4849.742261192856,
+        "travelSec": 979.7459113520921
+      },
+      "etaMin": 87,
+      "reason": "Z33 risk 46.6 (Damage severity); structural damage requires search and rescue; route via 8 road nodes.",
+      "rank": 6
+    },
+    {
+      "id": "AL-07",
+      "zoneId": "Z32",
+      "resource": "reliefTrucks",
+      "units": 2,
+      "route": {
+        "nodeIds": [
+          "346.41:-1732.05",
+          "346.41:-1039.23",
+          "-346.41:-1039.23",
+          "-346.41:-346.41",
+          "-346.41:346.41",
+          "-346.41:1039.23"
+        ],
+        "edgeIds": [
+          "R-035",
+          "R-025",
+          "R-026",
+          "R-028",
+          "R-030"
+        ],
+        "distanceM": 3464.101615137755,
+        "travelSec": 699.8185081086373
+      },
+      "etaMin": 67.5,
+      "reason": "Z32 risk 45.3 (Damage severity); hazard footprint indicates water access; route via 6 road nodes.",
+      "rank": 7
+    },
+    {
+      "id": "AL-08",
+      "zoneId": "Z11",
+      "resource": "ambulances",
+      "units": 1,
+      "route": {
+        "nodeIds": [
+          "346.41:-1732.05",
+          "-346.41:-1732.05",
+          "-1039.23:-1732.05",
+          "-1039.23:-1039.23"
+        ],
+        "edgeIds": [
+          "R-023",
+          "R-012",
+          "R-013"
+        ],
+        "distanceM": 2078.460969082653,
+        "travelSec": 342.91106897323226
+      },
+      "etaMin": 41.7,
+      "reason": "Z11 risk 41.5 (Damage severity); structural damage requires search and rescue; route via 4 road nodes.",
+      "rank": 8
+    },
+    {
+      "id": "AL-09",
+      "zoneId": "Z31",
+      "resource": "ambulances",
+      "units": 1,
+      "route": {
+        "nodeIds": [
+          "346.41:-1732.05",
+          "-346.41:-1732.05",
+          "-1039.23:-1732.05",
+          "-1732.05:-1732.05",
+          "-1732.05:-1039.23",
+          "-1732.05:-346.41",
+          "-1732.05:346.41",
+          "-1732.05:1039.23",
+          "-1039.23:1039.23"
+        ],
+        "edgeIds": [
+          "R-023",
+          "R-012",
+          "R-001",
+          "R-002",
+          "R-004",
+          "R-006",
+          "R-008",
+          "R-009"
+        ],
+        "distanceM": 5542.562584220406,
+        "travelSec": 734.8094335140693
+      },
+      "etaMin": 91.6,
+      "reason": "Z31 risk 34.7 (Damage severity); structural damage requires search and rescue; route via 9 road nodes.",
+      "rank": 9
+    }
+  ],
+  "unmetZones": [],
+  "remaining": {
+    "ambulances": 0,
+    "boats": 0,
+    "rescueTeams": 0,
+    "reliefTrucks": 2
+  },
+  "totalTravelM": 33780.603236219045
+}

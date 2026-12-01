@@ -1,0 +1,830 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8706522,
+          20.4514005
+        ]
+      },
+      "properties": {
+        "id": "D-00-9757-B",
+        "class": "Building",
+        "confidence": 0.798,
+        "bbox": [
+          1420.3,
+          -14.2,
+          146,
+          117
+        ],
+        "estimated_error_m": 15.426,
+        "damage_level": "Minor",
+        "timestamp": 0,
+        "frame": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8751314,
+          20.4506392
+        ]
+      },
+      "properties": {
+        "id": "D-01-14736-V",
+        "class": "Vehicle",
+        "confidence": 0.311,
+        "bbox": [
+          1318.3,
+          423.6,
+          45.6,
+          40.4
+        ],
+        "estimated_error_m": null,
+        "damage_level": "No",
+        "timestamp": 0.08,
+        "frame": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8745827,
+          20.4507229
+        ]
+      },
+      "properties": {
+        "id": "D-01-10161-P",
+        "class": "Person",
+        "confidence": 0.465,
+        "bbox": [
+          726.4,
+          390.5,
+          31.1,
+          44.4
+        ],
+        "estimated_error_m": null,
+        "damage_level": "No",
+        "timestamp": 0.08,
+        "frame": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8776664,
+          20.450509
+        ]
+      },
+      "properties": {
+        "id": "D-02-4382-P",
+        "class": "Person",
+        "confidence": 0.78,
+        "bbox": [
+          70.1,
+          299.4,
+          11,
+          11.9
+        ],
+        "estimated_error_m": 18.038,
+        "damage_level": "No",
+        "timestamp": 0.17,
+        "frame": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8823098,
+          20.4506615
+        ]
+      },
+      "properties": {
+        "id": "D-03-4853-P",
+        "class": "Person",
+        "confidence": 0.709,
+        "bbox": [
+          455.4,
+          128.1,
+          11.8,
+          12.3
+        ],
+        "estimated_error_m": 16.19,
+        "damage_level": "No",
+        "timestamp": 0.25,
+        "frame": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.883382,
+          20.4511417
+        ]
+      },
+      "properties": {
+        "id": "D-03-11993-B",
+        "class": "Building",
+        "confidence": 0.976,
+        "bbox": [
+          1409.8,
+          163.4,
+          161.2,
+          98.6
+        ],
+        "estimated_error_m": 2.007,
+        "damage_level": "Major",
+        "timestamp": 0.25,
+        "frame": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.886819,
+          20.4509149
+        ]
+      },
+      "properties": {
+        "id": "D-04-6065-B",
+        "class": "Building",
+        "confidence": 0.817,
+        "bbox": [
+          643.4,
+          120.1,
+          158.9,
+          105.4
+        ],
+        "estimated_error_m": 7.518,
+        "damage_level": "Destroyed",
+        "timestamp": 0.33,
+        "frame": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8904176,
+          20.4505812
+        ]
+      },
+      "properties": {
+        "id": "D-05-3330-B",
+        "class": "Building",
+        "confidence": 0.816,
+        "bbox": [
+          47.9,
+          230.4,
+          64.7,
+          145.3
+        ],
+        "estimated_error_m": 23.545,
+        "damage_level": "Destroyed",
+        "timestamp": 0.42,
+        "frame": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.894777,
+          20.4506452
+        ]
+      },
+      "properties": {
+        "id": "D-06-987-B",
+        "class": "Building",
+        "confidence": 0.864,
+        "bbox": [
+          58.2,
+          44.6,
+          62.1,
+          129.3
+        ],
+        "estimated_error_m": 25.783,
+        "damage_level": "Major",
+        "timestamp": 0.5,
+        "frame": 6
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8831211,
+          20.4592081
+        ]
+      },
+      "properties": {
+        "id": "D-10-10116-V",
+        "class": "Vehicle",
+        "confidence": 0.852,
+        "bbox": [
+          750.9,
+          373.8,
+          25.1,
+          30.8
+        ],
+        "estimated_error_m": 11.766,
+        "damage_level": "No",
+        "timestamp": 0.83,
+        "frame": 10
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8828213,
+          20.4595642
+        ]
+      },
+      "properties": {
+        "id": "D-10-14807-B",
+        "class": "Building",
+        "confidence": 0.373,
+        "bbox": [
+          703.9,
+          760,
+          28.1,
+          21.5
+        ],
+        "estimated_error_m": null,
+        "damage_level": "No",
+        "timestamp": 0.83,
+        "frame": 10
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8838513,
+          20.4599361
+        ]
+      },
+      "properties": {
+        "id": "D-10-10567-B",
+        "class": "Building",
+        "confidence": 0.567,
+        "bbox": [
+          58,
+          781.6,
+          17.6,
+          12.5
+        ],
+        "estimated_error_m": null,
+        "damage_level": "No",
+        "timestamp": 0.83,
+        "frame": 10
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8868249,
+          20.4592794
+        ]
+      },
+      "properties": {
+        "id": "D-11-15283-V",
+        "class": "Vehicle",
+        "confidence": 0.815,
+        "bbox": [
+          1085.4,
+          591.2,
+          26,
+          30.7
+        ],
+        "estimated_error_m": 15.26,
+        "damage_level": "No",
+        "timestamp": 0.92,
+        "frame": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8870352,
+          20.4596422
+        ]
+      },
+      "properties": {
+        "id": "D-11-15789-B",
+        "class": "Building",
+        "confidence": 0.873,
+        "bbox": [
+          721.6,
+          826,
+          145.3,
+          85.2
+        ],
+        "estimated_error_m": 3.749,
+        "damage_level": "Destroyed",
+        "timestamp": 0.92,
+        "frame": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8916839,
+          20.4594749
+        ]
+      },
+      "properties": {
+        "id": "D-12-10958-P",
+        "class": "Person",
+        "confidence": 0.54,
+        "bbox": [
+          318.1,
+          671.6,
+          46.7,
+          48.1
+        ],
+        "estimated_error_m": null,
+        "damage_level": "No",
+        "timestamp": 1,
+        "frame": 12
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8920095,
+          20.4596393
+        ]
+      },
+      "properties": {
+        "id": "D-12-8090-P",
+        "class": "Person",
+        "confidence": 0.532,
+        "bbox": [
+          90.8,
+          573.4,
+          52.8,
+          15.8
+        ],
+        "estimated_error_m": null,
+        "damage_level": "No",
+        "timestamp": 1,
+        "frame": 12
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8707797,
+          20.4667011
+        ]
+      },
+      "properties": {
+        "id": "D-14-12822-V",
+        "class": "Vehicle",
+        "confidence": 0.862,
+        "bbox": [
+          1306.4,
+          282.9,
+          28.9,
+          33.4
+        ],
+        "estimated_error_m": 14.562,
+        "damage_level": "No",
+        "timestamp": 1.17,
+        "frame": 14
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.874471,
+          20.4666037
+        ]
+      },
+      "properties": {
+        "id": "D-15-11620-V",
+        "class": "Vehicle",
+        "confidence": 0.648,
+        "bbox": [
+          1068.2,
+          318.7,
+          27.4,
+          32.4
+        ],
+        "estimated_error_m": 25.867,
+        "damage_level": "No",
+        "timestamp": 1.25,
+        "frame": 15
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8747887,
+          20.4668395
+        ]
+      },
+      "properties": {
+        "id": "D-15-9158-V",
+        "class": "Vehicle",
+        "confidence": 0.741,
+        "bbox": [
+          1099.2,
+          112.6,
+          27.3,
+          32.3
+        ],
+        "estimated_error_m": 19.742,
+        "damage_level": "No",
+        "timestamp": 1.25,
+        "frame": 15
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8818028,
+          20.4663577
+        ]
+      },
+      "properties": {
+        "id": "D-17-3693-V",
+        "class": "Vehicle",
+        "confidence": 0.893,
+        "bbox": [
+          103.5,
+          228.4,
+          22.2,
+          29
+        ],
+        "estimated_error_m": 26.344,
+        "damage_level": "No",
+        "timestamp": 1.42,
+        "frame": 17
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8825451,
+          20.4667355
+        ]
+      },
+      "properties": {
+        "id": "D-17-5168-A",
+        "class": "Affected Area",
+        "confidence": 0.323,
+        "bbox": [
+          519,
+          118.1,
+          38.7,
+          45.7
+        ],
+        "estimated_error_m": null,
+        "damage_level": "Major",
+        "timestamp": 1.42,
+        "frame": 17
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8836166,
+          20.4667549
+        ]
+      },
+      "properties": {
+        "id": "D-17-19408-V",
+        "class": "Vehicle",
+        "confidence": 0.347,
+        "bbox": [
+          1416.9,
+          729.9,
+          53.5,
+          43.4
+        ],
+        "estimated_error_m": null,
+        "damage_level": "No",
+        "timestamp": 1.42,
+        "frame": 17
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8909187,
+          20.4657292
+        ]
+      },
+      "properties": {
+        "id": "D-19-11204-V",
+        "class": "Vehicle",
+        "confidence": 0.452,
+        "bbox": [
+          129.5,
+          792.1,
+          12.5,
+          37.2
+        ],
+        "estimated_error_m": null,
+        "damage_level": "No",
+        "timestamp": 1.58,
+        "frame": 19
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8951976,
+          20.4661712
+        ]
+      },
+      "properties": {
+        "id": "D-20-9888-V",
+        "class": "Vehicle",
+        "confidence": 0.688,
+        "bbox": [
+          551.3,
+          463.8,
+          23.1,
+          28.8
+        ],
+        "estimated_error_m": 17.038,
+        "damage_level": "No",
+        "timestamp": 1.67,
+        "frame": 20
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8706072,
+          20.4745257
+        ]
+      },
+      "properties": {
+        "id": "D-21-7979-B",
+        "class": "Building",
+        "confidence": 0.885,
+        "bbox": [
+          818.4,
+          173.1,
+          105.2,
+          120.1
+        ],
+        "estimated_error_m": 25.651,
+        "damage_level": "Minor",
+        "timestamp": 1.75,
+        "frame": 21
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.870853,
+          20.4753106
+        ]
+      },
+      "properties": {
+        "id": "D-21-9323-B",
+        "class": "Building",
+        "confidence": 0.861,
+        "bbox": [
+          186.8,
+          616.5,
+          155.9,
+          106.3
+        ],
+        "estimated_error_m": 21.763,
+        "damage_level": "Minor",
+        "timestamp": 1.75,
+        "frame": 21
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8707856,
+          20.4748826
+        ]
+      },
+      "properties": {
+        "id": "D-21-4875-B",
+        "class": "Building",
+        "confidence": 0.755,
+        "bbox": [
+          602.9,
+          50.3,
+          99.5,
+          72.1
+        ],
+        "estimated_error_m": 25.99,
+        "damage_level": "Minor",
+        "timestamp": 1.75,
+        "frame": 21
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.870932,
+          20.475393
+        ]
+      },
+      "properties": {
+        "id": "D-21-11494-P",
+        "class": "Person",
+        "confidence": 0.492,
+        "bbox": [
+          416.4,
+          660,
+          10.9,
+          46.8
+        ],
+        "estimated_error_m": null,
+        "damage_level": "No",
+        "timestamp": 1.75,
+        "frame": 21
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8704179,
+          20.4752696
+        ]
+      },
+      "properties": {
+        "id": "D-21-12756-V",
+        "class": "Vehicle",
+        "confidence": 0.472,
+        "bbox": [
+          708.6,
+          599.7,
+          48.4,
+          31.3
+        ],
+        "estimated_error_m": null,
+        "damage_level": "No",
+        "timestamp": 1.75,
+        "frame": 21
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.87838,
+          20.4747221
+        ]
+      },
+      "properties": {
+        "id": "D-23-15148-A",
+        "class": "Affected Area",
+        "confidence": 0.565,
+        "bbox": [
+          1263.3,
+          485,
+          33.9,
+          22
+        ],
+        "estimated_error_m": null,
+        "damage_level": "Major",
+        "timestamp": 1.92,
+        "frame": 23
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8917257,
+          20.4751848
+        ]
+      },
+      "properties": {
+        "id": "D-26-7669-B",
+        "class": "Building",
+        "confidence": 0.875,
+        "bbox": [
+          480.1,
+          331.4,
+          128.1,
+          143
+        ],
+        "estimated_error_m": 10.883,
+        "damage_level": "Major",
+        "timestamp": 2.17,
+        "frame": 26
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8909469,
+          20.474731
+        ]
+      },
+      "properties": {
+        "id": "D-26-15394-V",
+        "class": "Vehicle",
+        "confidence": 0.563,
+        "bbox": [
+          1332.8,
+          466.5,
+          50.2,
+          34.7
+        ],
+        "estimated_error_m": null,
+        "damage_level": "No",
+        "timestamp": 2.17,
+        "frame": 26
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8919529,
+          20.4752033
+        ]
+      },
+      "properties": {
+        "id": "D-26-6588-B",
+        "class": "Building",
+        "confidence": 0.395,
+        "bbox": [
+          297,
+          346.9,
+          34.6,
+          27.4
+        ],
+        "estimated_error_m": null,
+        "damage_level": "No",
+        "timestamp": 2.17,
+        "frame": 26
+      }
+    }
+  ]
+}
