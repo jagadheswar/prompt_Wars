@@ -26,6 +26,7 @@ interface AppState {
   running: boolean;
   progress: number;
   hasRun: boolean;
+  lastRunAt: number | null;
   scenarioStatus: 'idle' | 'ready' | 'running' | 'complete' | 'error';
   error: string | null;
   weights: RiskWeights;
@@ -69,6 +70,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   running: false,
   progress: 0,
   hasRun: false,
+  lastRunAt: null,
   scenarioStatus: 'ready',
   error: null,
   weights: { ...DEFAULT_WEIGHTS },
@@ -106,6 +108,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     set({ scenario: generateScenario(config), results: {}, statuses: initialStatuses(), hasRun: false, scenarioStatus: 'ready', error: null });
   },
   run: async () => {
+    if (get().running) return;
     const token = ++runCounter;
     const state = get();
     const config = { ...state.config, resources: { ...state.config.resources } };
@@ -134,7 +137,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         },
       });
       if (token !== runCounter) return;
-      set({ results: result.results, statuses: result.statuses, messages: result.messages, running: false, progress: 8, hasRun: true, scenarioStatus: 'complete' });
+      set({ results: result.results, statuses: result.statuses, messages: result.messages, running: false, progress: 8, hasRun: true, lastRunAt: Date.now(), scenarioStatus: 'complete' });
     } catch (error) {
       if (token !== runCounter) return;
       set({ running: false, scenarioStatus: 'error', error: error instanceof Error ? error.message : String(error) });

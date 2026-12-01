@@ -1,97 +1,82 @@
-import { useEffect, useRef, useState } from 'react';
-import { Activity, CloudDownload, Play, RotateCcw, ShieldCheck } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Activity, Download, Radio, Satellite } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
-import { downloadBlob, detectionsToCSV, detectionsToGeoJSON, printableReport } from '../utils/exports';
+import { OPERATION } from '../utils/constants';
+import { downloadBlob, printableReport } from '../utils/exports';
+import { useGps } from '../hooks/useGps';
 import { Badge } from './ui';
 
+function istClock(): string {
+  return new Intl.DateTimeFormat('en-IN', {
+    timeZone: OPERATION.timezone,
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).format(new Date());
+}
+
 export function TopBar() {
-  const { running, progress, hasRun, scenarioStatus, results, scenario, run, loadDemo, edgeMode } = useAppStore();
-  const [exportOpen, setExportOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const { running, progress, hasRun, scenarioStatus, results, scenario } = useAppStore();
+  const { fix } = useGps();
+  const [clock, setClock] = useState(istClock);
 
   useEffect(() => {
-    const close = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setExportOpen(false);
-    };
-    document.addEventListener('mousedown', close);
-    return () => document.removeEventListener('mousedown', close);
+    const timer = window.setInterval(() => setClock(istClock()), 1000);
+    return () => window.clearInterval(timer);
   }, []);
 
-  const detections = results.georeferencing?.detections ?? [];
-  const statusTone = scenarioStatus === 'complete' ? 'green' : scenarioStatus === 'error' ? 'red' : running ? 'cyan' : 'slate';
-  const exportDetections = (fmt: 'geojson' | 'csv') => {
-    downloadBlob(
-      fmt === 'geojson' ? detectionsToGeoJSON(detections) : detectionsToCSV(detections),
-      `detections.${fmt === 'geojson' ? 'geojson' : 'csv'}`,
-      fmt === 'geojson' ? 'application/geo+json' : 'text/csv',
-    );
-    setExportOpen(false);
-  };
+  const status = running
+    ? { label: `Analysing ${progress}/8`, tone: 'cyan' as const }
+    : scenarioStatus === 'error'
+      ? { label: 'Attention needed', tone: 'red' as const }
+      : hasRun
+        ? { label: 'Live', tone: 'green' as const }
+        : { label: 'Connecting', tone: 'amber' as const };
 
   return (
-    <header className="sticky top-0 z-[1200] flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80 bg-ink-900/95 px-3 py-2 backdrop-blur md:px-5">
-      <div className="flex min-w-0 items-center gap-3">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-cyan-400/40 bg-cyan-400/10 text-cyan-300">
-          <Activity size={17} />
+    <header className="sticky top-0 z-[1200] border-b border-slate-700/70 bg-[#060c18]/95 px-4 py-3 backdrop-blur-md md:px-6">
+      <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-emerald-400/40 bg-emerald-400/10 text-emerald-300 shadow-lg shadow-emerald-500/10">
+            <Activity size={22} />
+          </div>
+          <div className="min-w-0">
+            <h1 className="truncate text-lg font-bold tracking-tight text-slate-50 md:text-xl">
+              Disaster Response <span className="text-emerald-400">Command</span>
+            </h1>
+            <p className="truncate text-xs text-slate-400">
+              {OPERATION.event} · {OPERATION.region}, {OPERATION.country}
+            </p>
+          </div>
         </div>
-        <div className="min-w-0">
-          <h1 className="truncate text-sm font-extrabold tracking-tight text-slate-100 md:text-base">
-            PromptWars <span className="text-cyan-400">·</span> Agentic Disaster Response
-          </h1>
-          <p className="hidden text-[10px] text-slate-500 sm:block">ISRO Disaster Management Theme · Multi-Agent Assessment Mission Control</p>
-        </div>
-      </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <Badge tone={statusTone}>
-          <span className={`h-1.5 w-1.5 rounded-full ${running ? 'animate-pulseSoft bg-cyan-300' : statusTone === 'green' ? 'bg-emerald-400' : 'bg-slate-400'}`} />
-          {running ? `Running ${progress}/8` : scenarioStatus === 'complete' ? 'Pipeline Complete' : scenarioStatus === 'error' ? 'Pipeline Error' : 'Scenario Ready'}
-        </Badge>
-        {edgeMode && <Badge tone="amber">EDGE MODE</Badge>}
-        {hasRun && results.qa && (
-          <Badge tone={results.qa.overall === 'GO' ? 'green' : results.qa.overall === 'CAUTION' ? 'amber' : 'red'}>
-            <ShieldCheck size={10} /> QA {results.qa.overall}
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge tone={status.tone}>
+            <span className={`h-2 w-2 rounded-full ${running ? 'animate-pulseSoft bg-cyan-300' : status.tone === 'green' ? 'bg-emerald-400' : status.tone === 'red' ? 'bg-red-400' : 'bg-amber-400'}`} />
+            {status.label}
           </Badge>
-        )}
-        <button
-          type="button"
-          onClick={run}
-          disabled={running}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3 py-1.5 text-[11px] font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-        >
-          <Play size={13} fill="currentColor" /> {running ? 'Running…' : 'Run Full Pipeline'}
-        </button>
-        <button
-          type="button"
-          onClick={loadDemo}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-600 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-cyan-400 hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400"
-        >
-          <RotateCcw size={12} /> <span className="hidden sm:inline">Load Demo Scenario</span><span className="sm:hidden">Demo</span>
-        </button>
-        <div className="relative" ref={menuRef}>
+          <div className="hidden items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/70 px-3 py-1.5 text-xs text-slate-300 sm:inline-flex">
+            <Satellite size={14} className="text-cyan-300" />
+            <span className="font-mono text-cyan-200">{fix.lat.toFixed(5)}°N, {fix.lon.toFixed(5)}°E</span>
+            <span className="text-slate-500">±{fix.accuracyM.toFixed(1)} m</span>
+            <span className="ml-1 rounded bg-cyan-400/10 px-1.5 py-0.5 font-semibold text-[10px] text-cyan-300">{fix.source}</span>
+          </div>
+          <div className="hidden items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/70 px-3 py-1.5 text-xs text-slate-300 md:inline-flex">
+            <Radio size={13} className="text-emerald-400" />
+            <span className="font-mono">{clock} IST</span>
+          </div>
           <button
             type="button"
-            aria-expanded={exportOpen}
-            aria-haspopup="menu"
-            onClick={() => setExportOpen((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-600 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-cyan-400 hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400"
+            onClick={() => downloadBlob(
+              printableReport(scenario, results.planning, results.qa, results.georeferencing?.detections ?? []),
+              'guwahati_flood_response_report.html',
+              'text/html',
+            )}
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-600 bg-slate-800/70 px-3 py-2 text-xs font-semibold text-slate-100 transition hover:border-emerald-400 hover:text-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400"
           >
-            <CloudDownload size={13} /> Export
+            <Download size={14} /> <span className="hidden sm:inline">Download report</span><span className="sm:hidden">Report</span>
           </button>
-          {exportOpen && (
-            <div role="menu" className="absolute right-0 top-full z-[1300] mt-1 w-48 overflow-hidden rounded-lg border border-slate-600 bg-ink-800 shadow-xl">
-              {[
-                { label: 'Detections · GeoJSON', action: () => exportDetections('geojson') },
-                { label: 'Detections · CSV', action: () => exportDetections('csv') },
-                { label: 'Response plan · JSON', action: () => { downloadBlob(JSON.stringify(results.planning ?? {}, null, 2), 'response_plan.json', 'application/json'); setExportOpen(false); } },
-                { label: 'Printable report · HTML', action: () => { downloadBlob(printableReport(scenario, results.planning, results.qa, detections), 'response_report.html', 'text/html'); setExportOpen(false); } },
-              ].map((item) => (
-                <button key={item.label} type="button" role="menuitem" onClick={item.action} className="block w-full px-3 py-2 text-left text-[11px] text-slate-200 hover:bg-cyan-500/15 hover:text-cyan-200">
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          )}
         </div>
       </div>
     </header>

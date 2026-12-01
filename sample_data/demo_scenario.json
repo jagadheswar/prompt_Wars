@@ -24,6 +24,6 @@
   "populationDensity": true,
   "criticalFacilities": true,
   "resources": { "ambulances": 4, "boats": 5, "rescueTeams": 6, "reliefTrucks": 4 },
-  "originLat": 20.4625,
-  "originLon": 85.883
+  "originLat": 26.1445,
+  "originLon": 91.7362
 }

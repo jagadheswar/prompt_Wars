@@ -1,12 +1,19 @@
-# PromptWars × TechSpark — Agentic AI Disaster Assessment & Emergency Response
+# Disaster Response Command — Automated Flood Assessment for Guwahati, India
 
-A **single-page, offline-capable mission-control dashboard** where eight specialised agents
-cooperate on one shared context: generated inputs → detections → georeferencing → damage →
-spatial reasoning → prioritisation → response plan → QA risk report.
+A **single-page operations dashboard** where eight specialised agents continuously cooperate on
+one shared context: satellite/radar feeds → detections → georeferencing → damage → spatial
+reasoning → prioritisation → response plan → safety checks.
 
-Everything runs client-side with deterministic simulation. No API key, cloud service or paid
-data feed is required. If `VITE_GEMINI_API_KEY` is present, agents optionally use Gemini for
-natural-language "Why?" explanations; otherwise deterministic templates are used.
+The dashboard is **fully automatic**: it starts the first assessment on load and refreshes it
+every 60 seconds. **There are no inputs, sliders, presets or buttons to configure anything** —
+only navigation and a report download. The map uses real OpenStreetMap tiles for Guwahati,
+Assam, overlaid with AI detections; live GPS, the UAV feed, damage, priority areas and rescue
+routes update on their own. If the browser grants location access, the device GPS fix is used;
+otherwise a live UAV telemetry feed is shown.
+
+Everything runs client-side. No API key, cloud service or paid data feed is required. If
+`VITE_GEMINI_API_KEY` is present, agents optionally use Gemini for natural-language
+explanations; otherwise deterministic templates are used.
 
 ```bash
 npm install
@@ -15,8 +22,7 @@ npm test             # Vitest unit + integration tests
 npm run build        # typecheck + production bundle
 ```
 
-Judges can click **Load Demo Scenario** in the top bar for a pre-configured severe-flood
-scenario (`sample_data/demo_scenario.json`), then **Run Full Pipeline**.
+Open the site and wait a few seconds — the first live assessment completes automatically.
 
 ---
 
@@ -36,9 +42,8 @@ flowchart TD
   A6 --> A7[7 Response Planning<br/>greedy allocation + routes]
   A7 --> A8[8 Risk & Problem Checker]
   A8 --> OUT[Tables · Charts · Map · Exports]
-  A6 -. live weight sliders .-> A7
-  UI --> EDGE[Edge Mode<br/>frame skip · FP16 · reduced resolution]
-  EDGE --> A2
+  A6 -. fixed response weights .-> A7
+  GPS[Live GPS + device location] --> MAP[Real OSM basemap]
   EXPL[Explanation provider<br/>Gemini if key, else templates] --> COORD
 ```
 
@@ -169,21 +174,22 @@ Deployment plan for a Jetson Orin/Nano class embedded GPU:
 - Metrics: mean, median, RMSE, P90, max; PASS when mean ≤ 10 m.
 - Ablation sweeps: vary altitude and GNSS noise while holding the other constant.
 
-The **Test & Validation** tab reports the unit-test count, build status and browser E2E
-results; screenshots and downloads are stored in `artifacts/`.
+The **System health** tab reports live QA checks and connected data sources. Unit tests and
+build checks are run with `npm test` / `npm run build`; screenshots are stored in `artifacts/`.
 
 ---
 
 ## Sample data
 
-`sample_data/demo_scenario.json` contains a full `ScenarioConfig` (severe flood, seed
-8675309). Click **Load Demo Scenario** to load it instantly. You can also edit the JSON and
-paste values into the controls.
+`sample_data/demo_scenario.json` contains a full `ScenarioConfig` (severe flood in Guwahati).
+The app uses the built-in default configuration automatically; the JSON is a reference for
+developers who want to change the underlying scenario in code.
 
 ---
 
 ## Accessibility
 
-Native inputs/selects/buttons are used throughout, with ARIA labels on sliders, tab
-`role`/`aria-selected` wiring, visible focus rings, semantic tables and a contrast-conscious
-dark palette. The layout stacks to a single column on narrow viewports.
+The operator interface has no editable inputs: only navigation tabs and a report download
+button. Tabs use `role`/`aria-selected` wiring, focus rings are visible, tables are semantic and
+the dark palette is contrast-conscious. The layout stacks to a single column on narrow
+viewports.

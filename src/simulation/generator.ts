@@ -18,6 +18,21 @@ import type {
   Zone,
 } from '../types';
 import { CRITICAL_FACILITY_COUNT, FRAME_COUNT, FRAME_RATE } from '../utils/constants';
+
+/** Real localities inside the Guwahati response area, mapped to the 3x3 grid. */
+const LOCALITY_NAMES = [
+  'Amingaon', 'North Guwahati', 'Chandmari',
+  'Kahilipara', 'Paltan Bazar', 'Uzan Bazar',
+  'Beltola', 'Dispur', 'Guwahati Central',
+];
+
+const FACILITY_NAMES = [
+  'Guwahati Medical College Hospital',
+  'Dispur Civil Hospital',
+  'Paltan Bazar Relief Camp',
+  'Beltola Community Shelter',
+  'Amingaon School Shelter',
+];
 import { distance2D, enuToLatLon } from '../geo/geodesy';
 import { gaussian, hashSeed, intRange, mulberry32, pick, range, type Rng } from './random';
 
@@ -55,7 +70,7 @@ export function generateScenario(config: ScenarioConfig): Scenario {
       const population = Math.round(config.people / 9 + gaussian(rng, config.people / 60));
       zones.push({
         id: `Z${row + 1}${col + 1}`,
-        name: `Sector ${String.fromCharCode(65 + row)}${col + 1}`,
+        name: LOCALITY_NAMES[row * 3 + col],
         center,
         bounds: { minE, maxE: minE + cell, minN, maxN: minN + cell },
         population: Math.max(0, population),
@@ -205,7 +220,7 @@ export function generateScenario(config: ScenarioConfig): Scenario {
     const type = i < CRITICAL_FACILITY_COUNT.hospitals ? 'Hospital' : 'Shelter';
     facilities.push({
       id: `F-${i + 1}`,
-      name: `${type} ${String.fromCharCode(65 + i)}`,
+      name: FACILITY_NAMES[i] ?? `${type} ${String.fromCharCode(65 + i)}`,
       type,
       world,
       lat: ll.lat,

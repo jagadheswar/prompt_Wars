@@ -7,6 +7,10 @@
   font-synthesis: none;
 }
 
+html {
+  font-size: 15px;
+}
+
 html,
 body,
 #root {
@@ -15,60 +19,94 @@ body,
 
 body {
   margin: 0;
-  background: #050912;
+  background: #050a14;
   font-family: Inter, system-ui, sans-serif;
+  font-size: 14px;
   -webkit-font-smoothing: antialiased;
 }
 
-input[type='range']::-webkit-slider-thumb {
-  appearance: none;
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-  background: #22d3ee;
-  border: 2px solid #041018;
-  cursor: pointer;
-}
-
-input[type='range']::-moz-range-thumb {
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-  background: #22d3ee;
-  border: 2px solid #041018;
-  cursor: pointer;
+button,
+input,
+select {
+  font: inherit;
 }
 
 .mission-map .leaflet-container {
-  background: #080e1b;
+  background: #09101e;
 }
+
 .mission-map .leaflet-control-attribution {
-  background: rgba(0, 0, 0, 0.6) !important;
-  color: #64748b !important;
-  font-size: 8px !important;
+  background: rgba(3, 8, 18, 0.75) !important;
+  color: #94a3b8 !important;
+  font-size: 10px !important;
 }
+
+.mission-map .leaflet-control-attribution a {
+  color: #67e8f9 !important;
+}
+
 .mission-map .leaflet-tooltip {
   background: #0d1626;
   border: 1px solid #334155;
-  color: #cbd5e1;
-  font-size: 10px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 12px;
+  padding: 5px 9px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
 }
+
 .mission-map .leaflet-tooltip-top::before {
   border-top-color: #334155;
 }
 
+/* Animated live GPS marker */
+.gps-pulse {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gps-pulse::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.35);
+  animation: gps-ring 1.8s ease-out infinite;
+}
+
+.gps-pulse span {
+  position: relative;
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: #22d3ee;
+  border: 2px solid #ecfeff;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.9);
+}
+
+@keyframes gps-ring {
+  0% { transform: scale(0.45); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 9px;
+  height: 9px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #0d1626;
+  background: #0b1424;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #334155;
   border-radius: 999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #475569;
 }

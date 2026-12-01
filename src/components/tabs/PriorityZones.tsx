@@ -1,76 +1,55 @@
-import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { AlertTriangle, ArrowUpRight, MapPin } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
-import type { RiskWeights } from '../../types';
-import { normaliseWeights } from '../../utils/stats';
-import { Slider, Stat } from '../ui';
-import { Empty } from '../ui';
-
-const WEIGHT_LABELS: Record<keyof RiskWeights, string> = {
-  damage: 'Damage severity',
-  population: 'Population exposed',
-  vulnerability: 'Vulnerability',
-  accessibility: 'Accessibility difficulty',
-  persons: 'Detected persons',
-};
+import { Badge, Empty, Stat } from '../ui';
 
 export function PriorityZones() {
   const zones = useAppStore((s) => s.results.prioritisation?.zones);
-  const weights = useAppStore((s) => s.weights);
-  const setWeight = useAppStore((s) => s.setWeight);
-  if (!zones) return <Empty text="Prioritisation has not run yet." />;
-  const normalised = normaliseWeights(weights);
-  const top = zones[0];
-  const chartData = zones.slice(0, 6).map((z) => {
-    const row: Record<string, string | number> = { zone: z.zoneId };
-    z.breakdown.forEach((b) => { row[b.label] = Number((b.weighted * 100).toFixed(1)); });
-    return row;
-  });
+  const scenario = useAppStore((s) => s.scenario);
+  if (!zones) return <Empty text="Areas are being ranked right now." />;
+
+  const critical = zones.filter((z) => z.score >= 60).length;
 
   return (
-    <div className="grid gap-3 lg:grid-cols-[260px_1fr]">
-      <div className="rounded-lg border border-slate-700 bg-slate-900/40 p-3">
-        <h3 className="mb-2 text-[10px] font-bold uppercase tracking-wide text-cyan-300">Risk weights (live)</h3>
-        <div className="space-y-2">
-          {(Object.keys(WEIGHT_LABELS) as (keyof RiskWeights)[]).map((key) => (
-            <Slider key={key} label={WEIGHT_LABELS[key]} value={weights[key]} min={0} max={1} step={0.05} onChange={(v) => setWeight(key, v)} />
-          ))}
-        </div>
-        <div className="mt-3 rounded border border-slate-700 bg-black/30 p-2 font-mono text-[10px] text-slate-400">
-          Σ normalised = <span className="text-emerald-300">{Object.values(normalised).reduce((s, v) => s + v, 0).toFixed(3)}</span>
-          <div className="mt-1 text-[9px] leading-tight">Weights are renormalised to 1.00; downstream plan updates automatically.</div>
-        </div>
+    <div className="space-y-3">
+      <div className="grid gap-2 sm:grid-cols-3">
+        <Stat label="Localities assessed" value={zones.length} />
+        <Stat label="Need urgent help" value={critical} tone="text-rose-300" />
+        <Stat label="Highest score" value={`${Math.round(zones[0]?.score ?? 0)} / 100`} tone="text-amber-300" />
       </div>
-      <div className="space-y-3">
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-          <Stat label="Zones scored" value={zones.length} />
-          <Stat label="Top zone" value={top?.zoneId ?? '—'} tone="text-cyan-300" />
-          <Stat label="Top score" value={top?.score ?? 0} tone="text-amber-300" />
-        </div>
-        <div className="rounded-lg border border-slate-700 bg-slate-900/40 p-2">
-          <h3 className="mb-2 text-[10px] font-bold uppercase tracking-wide text-slate-400">Score breakdown (contribution points)</h3>
-          <div className="h-52">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                <XAxis dataKey="zone" tick={{ fill: '#94a3b8', fontSize: 10 }} />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 10 }} domain={[0, 100]} />
-                <Tooltip contentStyle={{ background: '#0d1626', border: '1px solid #334155', fontSize: 10 }} />
-                <Legend wrapperStyle={{ fontSize: 9 }} />
-                {(['damage', 'population', 'vulnerability', 'accessibility', 'persons'] as (keyof RiskWeights)[]).map((key, i) => (
-                  <Bar key={key} dataKey={WEIGHT_LABELS[key]} stackId="risk" fill={['#f87171', '#38bdf8', '#a78bfa', '#fbbf24', '#f472b6'][i]} />
-                ))}
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-        <div className="overflow-auto rounded-lg border border-slate-700">
-          <table className="w-full min-w-[560px] text-left font-mono text-[10px]">
-            <thead className="bg-ink-700 text-slate-400"><tr><th className="px-2 py-1.5">Zone</th><th className="px-2 py-1.5">Score</th><th className="px-2 py-1.5">Dominant driver</th><th className="px-2 py-1.5">Persons</th></tr></thead>
-            <tbody className="divide-y divide-slate-800 text-slate-300">
-              {zones.map((z) => <tr key={z.zoneId} className="hover:bg-cyan-500/5"><td className="px-2 py-1 text-cyan-300">{z.zoneId}</td><td className="px-2 py-1">{z.score}</td><td className="px-2 py-1">{z.dominantDriver}</td><td className="px-2 py-1">{z.personsDetected}</td></tr>)}
-            </tbody>
-          </table>
-        </div>
+      <p className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 px-3 py-2 text-xs leading-relaxed text-slate-300">
+        Each locality is scored using damage, number of people exposed, how vulnerable they are, how hard it is to reach and people spotted in the field. Weights are fixed and managed by the response system.
+      </p>
+      <div className="space-y-2">
+        {zones.map((zone, index) => {
+          const locality = scenario.zones.find((z) => z.id === zone.zoneId);
+          const score = Math.round(zone.score);
+          const tone = score >= 60 ? 'text-rose-300' : score >= 40 ? 'text-amber-300' : 'text-emerald-300';
+          const bar = score >= 60 ? 'bg-rose-400' : score >= 40 ? 'bg-amber-400' : 'bg-emerald-400';
+          return (
+            <div key={zone.zoneId} className="rounded-xl border border-slate-700/70 bg-slate-900/50 p-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-800 text-xs font-bold text-cyan-300">{index + 1}</span>
+                  <div>
+                    <h3 className="flex items-center gap-1.5 text-sm font-bold text-slate-100"><MapPin size={13} className="text-cyan-300" /> {locality?.name ?? zone.zoneId}</h3>
+                    <p className="text-[11px] text-slate-500">{locality?.population.toLocaleString('en-IN') ?? 0} residents · {zone.personsDetected} people spotted</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge tone={score >= 60 ? 'red' : score >= 40 ? 'amber' : 'green'}>{score >= 60 ? 'URGENT' : score >= 40 ? 'HIGH' : 'STABLE'}</Badge>
+                  <span className={`font-mono text-lg font-bold ${tone}`}>{score}</span>
+                </div>
+              </div>
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-800">
+                <div className={`h-full rounded-full ${bar} transition-all duration-700`} style={{ width: `${score}%` }} />
+              </div>
+              <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-400">
+                {score >= 60 ? <AlertTriangle size={12} className="text-rose-300" /> : <ArrowUpRight size={12} className="text-emerald-300" />}
+                Main reason: {zone.dominantDriver}
+              </p>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

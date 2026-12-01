@@ -15,19 +15,31 @@ export const DEFAULT_RESOURCES: ResourceCounts = {
   reliefTrucks: 4,
 };
 
-/** Baseline scenario: a coastal Odisha district (Bhuvan-style grid origin). */
+/** Live operations area: Guwahati, Assam, India — monsoon flood response. */
+export const OPERATION = {
+  city: 'Guwahati',
+  state: 'Assam',
+  country: 'India',
+  region: 'Guwahati, Assam',
+  event: 'Monsoon Flood Response',
+  lat: 26.1445,
+  lon: 91.7362,
+  timezone: 'Asia/Kolkata',
+  refreshSeconds: 60,
+} as const;
+
 export const DEFAULT_CONFIG: ScenarioConfig = {
   disasterType: 'Flood',
-  severity: 6,
-  seed: 20261201,
+  severity: 8,
+  seed: 260801,
   areaKm2: 9,
-  buildings: 140,
-  people: 24000,
-  vehicles: 65,
-  altitude: 110,
-  gnssNoise: 2.5,
-  yaw: 15,
-  pitch: 4,
+  buildings: 160,
+  people: 26000,
+  vehicles: 70,
+  altitude: 120,
+  gnssNoise: 2.2,
+  yaw: 12,
+  pitch: 5,
   roll: 2,
   focalLength: 24,
   sensorWidth: 36,
@@ -41,9 +53,21 @@ export const DEFAULT_CONFIG: ScenarioConfig = {
   roadNetwork: true,
   populationDensity: true,
   criticalFacilities: true,
-  resources: { ...DEFAULT_RESOURCES },
-  originLat: 20.4625,
-  originLon: 85.883,
+  resources: { ambulances: 6, boats: 5, rescueTeams: 7, reliefTrucks: 5 },
+  originLat: OPERATION.lat,
+  originLon: OPERATION.lon,
+};
+
+/** Plain-English labels for the eight steps, used by the operator dashboard. */
+export const AGENT_STEPS: Record<import('../types').AgentId, { title: string; plain: string }> = {
+  fusion: { title: 'Collect the evidence', plain: 'Satellite images, radar, roads, population and facility records are combined.' },
+  interpretation: { title: 'Spot what matters', plain: 'The AI looks through the UAV footage for people, vehicles and damaged buildings.' },
+  georeferencing: { title: 'Place it on the map', plain: 'Every sighting is converted into accurate latitude and longitude.' },
+  damage: { title: 'Measure the damage', plain: 'Before and after images are compared to grade buildings, roads and flooding.' },
+  spatial: { title: 'Find safe routes', plain: 'Blocked roads are removed and travel times to hospitals and shelters are worked out.' },
+  prioritisation: { title: 'Rank the worst-hit areas', plain: 'Areas are scored by damage, people exposed and how hard they are to reach.' },
+  planning: { title: 'Send help', plain: 'Boats, ambulances, rescue teams and relief trucks are assigned with ETAs.' },
+  qa: { title: 'Double-check the plan', plain: 'The system flags low-confidence results, location errors and unmet needs.' },
 };
 
 export interface Preset {
